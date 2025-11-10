@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AdminLTE 3 | Gallery</title>
+  <!-- Google Font: Source Sans Pro -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="plugins/fontawesome-free/css/all.min.css">
+  <!-- Ekko Lightbox -->
+  <link rel="stylesheet" href="plugins/ekko-lightbox/ekko-lightbox.css">
+  <!-- Theme style -->
+  <link rel="stylesheet" href="dist/css/adminlte.min.css">
+  <style>
+    .content-wrapper {
+      padding-bottom: 30px;
+    }
+
+    .card {
+      margin-bottom: 30px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      border: 1px solid #213448;
+    }
+
+    .card-header {
+      background: #547792;
+      color: #213448;
+      padding: 20px 25px;
+      border-bottom: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-title {
+      margin: 0;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: #213448;
+    }
+
+    .btn-primary {
+      background-color: #547792;
+      border-color: #213448;
+      padding: 8px 16px;
+      font-weight: 600;
+      border-radius: 6px;
+    }
+
+    .btn-primary:hover {
+      background-color: #4a6a85;
+      border-color: #1d2d3f;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 25px;
+      margin-top: 25px;
+    }
+
+    .gallery-item {
+      border: 1px solid #94B4C1;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      background: #ECEFCA;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+
+    .gallery-image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+      cursor: pointer;
+      transition: filter 0.2s ease;
+    }
+
+    .gallery-item:hover .gallery-image {
+      filter: brightness(0.95);
+    }
+
+    .gallery-info {
+      padding: 15px;
+    }
+
+    .gallery-info h5 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+      color: #213448;
+    }
+
+    .gallery-info p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    .gallery-actions {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 12px;
+    }
+
+    .btn-edit {
+      background-color: #ffc107;
+      border-color: #e0a800;
+      color: #333;
+      padding: 5px 12px;
+      font-size: 0.85rem;
+      border-radius: 4px;
+    }
+
+    .btn-delete {
+      background-color: #dc3545;
+      border-color: #c82333;
+      color: white;
+      padding: 5px 12px;
+      font-size: 0.85rem;
+      border-radius: 4px;
+    }
+
+    .btn-edit:hover {
+      background-color: #e0a800;
+    }
+
+    .btn-delete:hover {
+      background-color: #c82333;
+    }
+
+    @media (max-width: 768px) {
+      .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 15px;
+      }
+      .gallery-image {
+        height: 160px;
+      }
+    }
+  </style>
+</head>
+<body class="hold-transition sidebar-mini">
+<div class="wrapper">
+  <!-- Navbar -->
+  <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+    <ul class="navbar-nav">
+      <li class="nav-item">
+        <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+      </li>
+    </ul>
+  </nav>
+  <!-- /.navbar -->
+
+  <!-- Main Sidebar Container -->
+  <aside class="main-sidebar sidebar-dark-primary elevation-4">
+    <!-- Brand Logo -->
+    <a href="dashboard.html" class="brand-link">
+      <img src="images/logo-DigiSparks.jpg" alt="DigiSparks Logo" class="brand-image img-circle elevation-3" style="opacity: .8">
+      <span class="brand-text font-weight-light">DigiSparks</span>
+    </a>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <!-- Sidebar user panel -->
+      <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+        <div class="image">
+          <img src="images/logo-DigiSparks.jpg" class="img-circle elevation-2" alt="DigiSparks Logo">
+        </div>
+        <div class="info">
+          <a href="#" class="d-block">DigiSparks</a>
+        </div>
+      </div>
+
+      <!-- Sidebar Menu -->
+      <nav class="mt-2">
+        <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu">
+          <li class="nav-item">
+            <a href="dashboard.html" class="nav-link">
+              <i class="nav-icon fas fa-tachometer-alt"></i>
+              <p>Dashboard</p>
+            </a>
+          </li>
+
+          <li class="nav-header">CONTENT MANAGEMENT</li>
+          <li class="nav-item">
+            <a href="profile.html" class="nav-link">
+              <i class="nav-icon fas fa-user"></i>
+              <p>Profile</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="services.html" class="nav-link">
+              <i class="nav-icon fas fa-concierge-bell"></i>
+              <p>Services</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="gallery.html" class="nav-link active">
+              <i class="nav-icon fas fa-images"></i>
+              <p>Gallery</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="reason.html" class="nav-link">
+              <i class="nav-icon fas fa-question-circle"></i>
+              <p>Reason</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="testimonial.html" class="nav-link">
+              <i class="nav-icon fas fa-comments"></i>
+              <p>Testimonial</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="faq.html" class="nav-link">
+              <i class="nav-icon fas fa-question"></i>
+              <p>FAQ</p>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- Content Wrapper -->
+  <div class="content-wrapper">
+    <!-- Content Header -->
+    <div class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1 class="m-0">Gallery</h1>
+          </div>
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item"><a href="dashboard.html">Home</a></li>
+              <li class="breadcrumb-item active">Gallery</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main content -->
+    <div class="content">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-md-12">
+            <div class="card card-primary">
+              <div class="card-header">
+                <h3 class="card-title">Photo Gallery</h3>
+                <!-- ✅ TOMBOL ADD DI UJUNG KANAN -->
+                <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#modal-add-photo">
+                  <i class="fas fa-plus mr-1"></i> Add New Photo
+                </button>
+              </div>
+              <div class="card-body">
+                <div class="gallery-grid">
+                  <!-- Photo Item 1 -->
+                  <div class="gallery-item" data-id="1">
+                    <img class="gallery-image" src="https://images.unsplash.com/photo-1504198222917-2ca75f3e5bda?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Project 1" onclick="openLightbox(this.src, 'SEO Campaign Result')">
+                    <div class="gallery-info">
+                      <h5>SEO Campaign Result</h5>
+                      <p>Before & after traffic growth for client in e-commerce</p>
+                      <div class="gallery-actions">
+                        <button type="button" class="btn btn-edit btn-sm" data-toggle="modal" data-target="#modal-edit-photo" onclick="editPhoto(1, 'SEO Campaign Result', 'Before & after traffic growth...', 'https://images.unsplash.com/photo-1504198222917-2ca75f3e5bda?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80')">
+                          <i class="fas fa-edit"></i> Edit
+                        </button>
+                        <button type="button" class="btn btn-delete btn-sm" onclick="deletePhoto(1)">
+                          <i class="fas fa-trash"></i> Delete
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Photo Item 2 -->
+                  <div class="gallery-item" data-id="2">
+                    <img class="gallery-image" src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Web Design Project" onclick="openLightbox(this.src, 'Web Design Project')">
+                    <div class="gallery-info">
+                      <h5>Web Design Project</h5>
+                      <p>Modern website design for tech startup client</p>
+                      <div class="gallery-actions">
+                        <button type="button" class="btn btn-edit btn-sm" data-toggle="modal" data-target="#modal-edit-photo" onclick="editPhoto(2, 'Web Design Project', 'Modern website design...', 'https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80')">
+                          <i class="fas fa-edit"></i> Edit
+                        </button>
+                        <button type="button" class="btn btn-delete btn-sm" onclick="deletePhoto(2)">
+                          <i class="fas fa-trash"></i> Delete
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Photo Item 3 -->
+                  <div class="gallery-item" data-id="3">
+                    <img class="gallery-image" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Marketing Event" onclick="openLightbox(this.src, 'Marketing Event')">
+                    <div class="gallery-info">
+                      <h5>Marketing Event</h5>
+                      <p>Our team at digital marketing conference 2024</p>
+                      <div class="gallery-actions">
+                        <button type="button" class="btn btn-edit btn-sm" data-toggle="modal" data-target="#modal-edit-photo" onclick="editPhoto(3, 'Marketing Event', 'Our team at digital marketing conference...', 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80')">
+                          <i class="fas fa-edit"></i> Edit
+                        </button>
+                        <button type="button" class="btn btn-delete btn-sm" onclick="deletePhoto(3)">
+                          <i class="fas fa-trash"></i> Delete
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Photo Item 4 -->
+                  <div class="gallery-item" data-id="4">
+                    <img class="gallery-image" src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Content Creation" onclick="openLightbox(this.src, 'Content Creation')">
+                    <div class="gallery-info">
+                      <h5>Content Creation</h5>
+                      <p>Behind the scenes of our content production team</p>
+                      <div class="gallery-actions">
+                        <button type="button" class="btn btn-edit btn-sm" data-toggle="modal" data-target="#modal-edit-photo" onclick="editPhoto(4, 'Content Creation', 'Behind the scenes...', 'https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80')">
+                          <i class="fas fa-edit"></i> Edit
+                        </button>
+                        <button type="button" class="btn btn-delete btn-sm" onclick="deletePhoto(4)">
+                          <i class="fas fa-trash"></i> Delete
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Photo Item 5 -->
+                  <div class="gallery-item" data-id="5">
+                    <img class="gallery-image" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Client Meeting" onclick="openLightbox(this.src, 'Client Meeting')">
+                    <div class="gallery-info">
+                      <h5>Client Meeting</h5>
+                      <p>Presenting strategy to new client in our office</p>
+                      <div class="gallery-actions">
+                        <button type="button" class="btn btn-edit btn-sm" data-toggle="modal" data-target="#modal-edit-photo" onclick="editPhoto(5, 'Client Meeting', 'Presenting strategy...', 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80')">
+                          <i class="fas fa-edit"></i> Edit
+                        </button>
+                        <button type="button" class="btn btn-delete btn-sm" onclick="deletePhoto(5)">
+                          <i class="fas fa-trash"></i> Delete
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Photo Item 6 -->
+                  <div class="gallery-item" data-id="6">
+                    <img class="gallery-image" src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Team Building" onclick="openLightbox(this.src, 'Team Building')">
+                    <div class="gallery-info">
+                      <h5>Team Building</h5>
+                      <p>Our annual team building event at the beach</p>
+                      <div class="gallery-actions">
+                        <button type="button" class="btn btn-edit btn-sm" data-toggle="modal" data-target="#modal-edit-photo" onclick="editPhoto(6, 'Team Building', 'Annual team building event...', 'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80')">
+                          <i class="fas fa-edit"></i> Edit
+                        </button>
+                        <button type="button" class="btn btn-delete btn-sm" onclick="deletePhoto(6)">
+                          <i class="fas fa-trash"></i> Delete
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Add Photo -->
+  <div class="modal fade" id="modal-add-photo">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header bg-primary">
+          <h4 class="modal-title">Add New Photo</h4>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <form id="form-add-photo">
+            <div class="form-group">
+              <label>Photo Title</label>
+              <input type="text" class="form-control" name="title" placeholder="Enter photo title" required>
+            </div>
+            <div class="form-group">
+              <label>Description</label>
+              <textarea class="form-control" name="description" rows="3" placeholder="Enter description" required></textarea>
+            </div>
+            <div class="form-group">
+              <label>Image URL</label>
+              <input type="url" class="form-control" name="image" placeholder="https://example.com/image.jpg" required>
+              <small class="form-text text-muted">Use high-quality image URL (1200x800 recommended)</small>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer justify-content-between">
+          <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary" onclick="savePhoto('add')">
+            <i class="fas fa-save mr-1"></i> Save Photo
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Edit Photo -->
+  <div class="modal fade" id="modal-edit-photo">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header bg-warning">
+          <h4 class="modal-title">Edit Photo</h4>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <form id="form-edit-photo">
+            <input type="hidden" name="id" id="edit_photo_id">
+            <div class="form-group">
+              <label>Photo Title</label>
+              <input type="text" class="form-control" name="title" id="edit_photo_title" required>
+            </div>
+            <div class="form-group">
+              <label>Description</label>
+              <textarea class="form-control" name="description" id="edit_photo_description" rows="3" required></textarea>
+            </div>
+            <div class="form-group">
+              <label>Image URL</label>
+              <input type="url" class="form-control" name="image" id="edit_photo_image" required>
+              <small class="form-text text-muted">Use high-quality image URL (1200x800 recommended)</small>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer justify-content-between">
+          <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-warning" onclick="savePhoto('edit')">
+            <i class="fas fa-sync mr-1"></i> Update Photo
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="plugins/jquery/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.2/js/bootstrap.bundle.min.js"></script>
+<script src="dist/js/adminlte.js"></script>
+
+<!-- Script untuk CRUD Gallery -->
+<script>
+$(document).ready(function() {
+  // Fungsi lightbox sederhana
+  function openLightbox(src, caption) {
+    alert("🖼️ " + caption + "\n\n" + src);
+  }
+
+  // Fungsi edit
+  function editPhoto(id, title, description, image) {
+    $('#edit_photo_id').val(id);
+    $('#edit_photo_title').val(title);
+    $('#edit_photo_description').val(description);
+    $('#edit_photo_image').val(image);
+  }
+
+  // Fungsi delete
+  function deletePhoto(id) {
+    if (confirm('Are you sure you want to delete this photo?')) {
+      $('.gallery-item[data-id="' + id + '"]').fadeOut(300, function() {
+        $(this).remove();
+      });
+      alert('Photo ID ' + id + ' has been deleted!');
+    }
+  }
+
+  // Fungsi save
+  function savePhoto(type) {
+    if (type === 'add') {
+      var title = $('#form-add-photo [name="title"]').val();
+      var description = $('#form-add-photo [name="description"]').val();
+      var image = $('#form-add-photo [name="image"]').val();
+
+      if (title && description && image) {
+        var newId = Date.now();
+
+        var $newItem = $(`
+          <div class="gallery-item" data-id="${newId}">
+            <img class="gallery-image" src="${image}" alt="${title}" onclick="openLightbox('${image}', '${title}')">
+            <div class="gallery-info">
+              <h5>${title}</h5>
+              <p>${description}</p>
+              <div class="gallery-actions">
+                <button type="button" class="btn btn-edit btn-sm" data-toggle="modal" data-target="#modal-edit-photo" onclick="editPhoto(${newId}, '${title.replace(/'/g, "\\'")}', '${description.replace(/'/g, "\\'")}', '${image}')">
+                  <i class="fas fa-edit"></i> Edit
+                </button>
+                <button type="button" class="btn btn-delete btn-sm" onclick="deletePhoto(${newId})">
+                  <i class="fas fa-trash"></i> Delete
+                </button>
+              </div>
+            </div>
+          </div>
+        `);
+
+        $('.gallery-grid').prepend($newItem);
+        alert(" New Photo Added!");
+        $('#modal-add-photo').modal('hide');
+        $('#form-add-photo')[0].reset();
+      } else {
+        alert(" Please fill in all fields!");
+      }
+    } else if (type === 'edit') {
+      var id = $('#edit_photo_id').val();
+      var title = $('#edit_photo_title').val();
+      var description = $('#edit_photo_description').val();
+      var image = $('#edit_photo_image').val();
+
+      if (title && description && image) {
+        var $item = $('.gallery-item[data-id="' + id + '"]');
+        $item.find('.gallery-image').attr('src', image).attr('alt', title).attr('onclick', `openLightbox('${image}', '${title}')`);
+        $item.find('h5').text(title);
+        $item.find('p').text(description);
+        $item.find('.btn-edit').attr('onclick', `editPhoto(${id}, '${title.replace(/'/g, "\\'")}', '${description.replace(/'/g, "\\'")}', '${image}')`);
+        $item.find('.btn-delete').attr('onclick', `deletePhoto(${id})`);
+
+        alert(" Photo Updated!");
+        $('#modal-edit-photo').modal('hide');
+      } else {
+        alert(" Please fill in all fields!");
+      }
+    }
+  }
+
+  // Expose functions
+  window.editPhoto = editPhoto;
+  window.deletePhoto = deletePhoto;
+  window.savePhoto = savePhoto;
+  window.openLightbox = openLightbox;
+});
+</script>
+
+</body>
+</html>
